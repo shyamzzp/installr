@@ -11,7 +11,7 @@ npm run dev
 
 App route:
 
-- `http://localhost:5173/dashboard`
+- `http://localhost:5173/#/dashboard`
 
 ## Scripts
 
@@ -19,6 +19,7 @@ App route:
 npm run dev
 npm run test
 npm run build
+npm run preview
 ```
 
 ## Data Model
