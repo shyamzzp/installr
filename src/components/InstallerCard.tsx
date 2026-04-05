@@ -3,23 +3,29 @@ import type { InstallerScript } from "../types";
 
 type InstallerCardProps = {
   script: InstallerScript;
+  copyToClipboard?: (command: string) => Promise<void>;
 };
 
-export function InstallerCard({ script }: InstallerCardProps) {
+export function InstallerCard({ script, copyToClipboard }: InstallerCardProps) {
   const [feedback, setFeedback] = useState<string>("");
+  const writeClipboard = copyToClipboard ?? ((command: string) => navigator.clipboard.writeText(command));
 
   async function copyCommand() {
     try {
-      await navigator.clipboard.writeText(script.command);
+      await writeClipboard(script.command);
       setFeedback("Command copied.");
+      return true;
     } catch {
       setFeedback("Clipboard unavailable. Copy manually.");
+      return false;
     }
   }
 
   async function runAffordance() {
-    await copyCommand();
-    setFeedback("Command copied. Paste in terminal to run.");
+    const copied = await copyCommand();
+    if (copied) {
+      setFeedback("Command copied. Paste in terminal to run.");
+    }
   }
 
   return (
