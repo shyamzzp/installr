@@ -18,9 +18,23 @@ App route:
 ```bash
 npm run dev
 npm run test
+npm run test:coverage
+npm run typecheck
+npm run lint
 npm run build
 npm run preview
+npm run check
 ```
+
+## Quality Standards
+
+- Type safety: strict TypeScript enforced through `npm run typecheck`.
+- Linting: ESLint with TypeScript, React Hooks, and accessibility checks.
+- Formatting: Prettier plus `.editorconfig` for consistent formatting.
+- Test coverage: Vitest coverage thresholds set to:
+  - lines/statements/functions: 80%
+  - branches: 70%
+- CI gate: `npm run check` runs typecheck, lint, coverage, and build.
 
 ## Data Model
 
