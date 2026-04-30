@@ -11,6 +11,12 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],
+      exclude: [
+        "postcss.config.cjs",
+        "scripts/**",
+        "src/main.tsx",
+        "src/types.ts"
+      ],
       thresholds: {
         lines: 80,
         functions: 80,

@@ -1,0 +1,114 @@
+name: Release Checklist CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  release-checklist:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_CHECKLIST_LOG_PATH: .ci-artifacts/release-checklist/release-checklist.log
+      RELEASE_CHECKLIST_ARTIFACT_DIR: .ci-artifacts/release-checklist
+      RELEASE_CHECKLIST_VERIFICATION_SOURCE: artifacts/verification/latest.json
+      RELEASE_CHECKLIST_PERFORMANCE_SOURCE: artifacts/performance/catalog-benchmark.latest.json
+      RELEASE_CHECKLIST_GUARDRAIL_LOG_SOURCE: .ci-artifacts/installer-guardrail/url-state/url-state-vitest.log
+      RELEASE_CHECKLIST_GUARDRAIL_JSON_SOURCE: .ci-artifacts/installer-guardrail/url-state/url-state-vitest.json
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run release checklist
+        shell: bash
+        env:
+          RELEASE_VERIFICATION_ARTIFACT_PATH: artifacts/verification/latest.json
+          RELEASE_VERIFICATION_FRESHNESS_HOURS: "24"
+        run: |
+          set -o pipefail
+          mkdir -p "$(dirname "$RELEASE_CHECKLIST_LOG_PATH")"
+          npm run release:checklist 2>&1 | tee "$RELEASE_CHECKLIST_LOG_PATH"
+
+      - name: Stage release checklist diagnostics
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RELEASE_CHECKLIST_ARTIFACT_DIR"
+
+          if [ -f "$RELEASE_CHECKLIST_VERIFICATION_SOURCE" ]; then
+            cp "$RELEASE_CHECKLIST_VERIFICATION_SOURCE" "$RELEASE_CHECKLIST_ARTIFACT_DIR/verification-artifact.json"
+          else
+            echo "Missing verification artifact at $RELEASE_CHECKLIST_VERIFICATION_SOURCE" > "$RELEASE_CHECKLIST_ARTIFACT_DIR/verification-artifact.missing.txt"
+          fi
+
+          if [ -f "$RELEASE_CHECKLIST_PERFORMANCE_SOURCE" ]; then
+            cp "$RELEASE_CHECKLIST_PERFORMANCE_SOURCE" "$RELEASE_CHECKLIST_ARTIFACT_DIR/performance-benchmark-artifact.json"
+          else
+            echo "Missing performance artifact at $RELEASE_CHECKLIST_PERFORMANCE_SOURCE" > "$RELEASE_CHECKLIST_ARTIFACT_DIR/performance-benchmark-artifact.missing.txt"
+          fi
+
+          if [ -f "$RELEASE_CHECKLIST_GUARDRAIL_LOG_SOURCE" ]; then
+            cp "$RELEASE_CHECKLIST_GUARDRAIL_LOG_SOURCE" "$RELEASE_CHECKLIST_ARTIFACT_DIR/url-state-vitest.log"
+          else
+            echo "Missing URL-state log artifact at $RELEASE_CHECKLIST_GUARDRAIL_LOG_SOURCE" > "$RELEASE_CHECKLIST_ARTIFACT_DIR/url-state-vitest-log.missing.txt"
+          fi
+
+          if [ -f "$RELEASE_CHECKLIST_GUARDRAIL_JSON_SOURCE" ]; then
+            cp "$RELEASE_CHECKLIST_GUARDRAIL_JSON_SOURCE" "$RELEASE_CHECKLIST_ARTIFACT_DIR/url-state-vitest.json"
+          else
+            echo "Missing URL-state JSON artifact at $RELEASE_CHECKLIST_GUARDRAIL_JSON_SOURCE" > "$RELEASE_CHECKLIST_ARTIFACT_DIR/url-state-vitest-json.missing.txt"
+          fi
+
+      - name: Upload release checklist diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-checklist-gate-artifacts
+          path: |
+            .ci-artifacts/release-checklist/release-checklist.log
+            .ci-artifacts/release-checklist/verification-artifact.json
+            .ci-artifacts/release-checklist/performance-benchmark-artifact.json
+            .ci-artifacts/release-checklist/url-state-vitest.log
+            .ci-artifacts/release-checklist/url-state-vitest.json
+            .ci-artifacts/release-checklist/*.missing.txt
+          if-no-files-found: error
+
+      - name: Publish release checklist summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Release Checklist Output"
+            echo
+            echo "Event: \`${{ github.event_name }}\`"
+            echo "Ref: \`${{ github.ref }}\`"
+            echo "Artifact bundle: \`release-checklist-gate-artifacts\`"
+            echo "Artifact paths:"
+            echo "- \`.ci-artifacts/release-checklist/release-checklist.log\`"
+            echo "- \`.ci-artifacts/release-checklist/verification-artifact.json\`"
+            echo "- \`.ci-artifacts/release-checklist/performance-benchmark-artifact.json\`"
+            echo "- \`.ci-artifacts/release-checklist/url-state-vitest.log\`"
+            echo "- \`.ci-artifacts/release-checklist/url-state-vitest.json\`"
+            echo
+            echo '```text'
+            if [ -f "$RELEASE_CHECKLIST_LOG_PATH" ]; then
+              cat "$RELEASE_CHECKLIST_LOG_PATH"
+            else
+              echo "Release checklist output was not captured."
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

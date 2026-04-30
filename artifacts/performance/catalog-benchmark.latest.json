@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0",
+  "benchmark": "catalog-interaction",
+  "generatedAt": "2026-04-08T19:15:42.411Z",
+  "config": {
+    "sampleSize": 1200,
+    "warmupIterations": 40,
+    "measuredIterations": 90,
+    "renderBatchSize": 60,
+    "budgetsMs": {
+      "search": 8,
+      "filterSort": 10,
+      "render": 35
+    }
+  },
+  "environment": {
+    "nodeVersion": "v22.22.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpuModel": "Apple M4 Pro"
+  },
+  "scenarios": [
+    {
+      "id": "search-pipeline",
+      "title": "Search + trust-state sort pipeline",
+      "budgetMs": 8,
+      "status": "pass",
+      "stats": {
+        "minMs": 2.1589,
+        "meanMs": 2.2583,
+        "medianMs": 2.2477,
+        "p95Ms": 2.4003,
+        "maxMs": 2.4593
+      },
+      "checksum": 77740
+    },
+    {
+      "id": "platform-filter-sort",
+      "title": "Platform/status filter + last-verified sort",
+      "budgetMs": 10,
+      "status": "pass",
+      "stats": {
+        "minMs": 1.0257,
+        "meanMs": 1.0465,
+        "medianMs": 1.0395,
+        "p95Ms": 1.075,
+        "maxMs": 1.0965
+      },
+      "checksum": 70200
+    },
+    {
+      "id": "render-batch",
+      "title": "Installer card render batch",
+      "budgetMs": 35,
+      "status": "pass",
+      "stats": {
+        "minMs": 5.6372,
+        "meanMs": 6.0575,
+        "medianMs": 6.0003,
+        "p95Ms": 6.4693,
+        "maxMs": 7.7575
+      },
+      "checksum": 14323400
+    }
+  ],
+  "summary": {
+    "status": "pass",
+    "passedScenarios": 3,
+    "failedScenarios": 0,
+    "totalScenarios": 3
+  }
+}

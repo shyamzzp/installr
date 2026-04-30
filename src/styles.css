@@ -39,7 +39,8 @@ body {
   margin-top: 1.5rem;
   display: grid;
   gap: 0.8rem;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: end;
   padding: 1rem;
   border-radius: 16px;
   background: #ffffff;
@@ -62,6 +63,23 @@ body {
   font-size: 0.95rem;
 }
 
+.dashboard__reset-button {
+  height: 2.4rem;
+  border-radius: 10px;
+  border: 1px solid #94a3b8;
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard__reset-button:disabled {
+  color: #94a3b8;
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  cursor: not-allowed;
+}
+
 .dashboard__summary {
   margin-top: 0.9rem;
   color: #334155;
@@ -73,6 +91,94 @@ body {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.dashboard__pagination {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.dashboard__pagination p {
+  margin: 0;
+  color: #334155;
+  font-size: 0.92rem;
+}
+
+.dashboard__pagination button {
+  border: 0;
+  border-radius: 9px;
+  padding: 0.5rem 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.dashboard__status-panel,
+.dashboard__empty-state {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.dashboard__status-panel {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.dashboard__status-panel--error {
+  color: #9f1239;
+  border-color: #fda4af;
+  background: #fff1f2;
+}
+
+.dashboard__status-panel--error p {
+  margin: 0;
+}
+
+.dashboard__status-panel--warning {
+  border-color: #facc15;
+  background: #fefce8;
+  color: #854d0e;
+}
+
+.dashboard__status-panel--stale {
+  border-color: #fdba74;
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.dashboard__status-panel--error button,
+.dashboard__status-panel--stale button,
+.dashboard__empty-state button {
+  margin-top: 0.6rem;
+  border: 0;
+  border-radius: 9px;
+  padding: 0.5rem 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.dashboard__empty-state h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.dashboard__empty-state p {
+  margin: 0.4rem 0 0;
+  color: #334155;
 }
 
 .script-card {
@@ -102,6 +208,79 @@ body {
 .script-card__description {
   margin: 0;
   color: #334155;
+}
+
+.script-card__trust-state {
+  display: grid;
+  gap: 0.35rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.65rem;
+  background: #f8fafc;
+}
+
+.script-card__trust-state-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #334155;
+}
+
+.script-card__trust-state-badge {
+  margin: 0;
+  justify-self: start;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.script-card__trust-state-badge--verified {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.script-card__trust-state-badge--stale {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.script-card__trust-state-badge--unknown {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.script-card__trust-state-freshness {
+  margin: 0;
+  color: #334155;
+  font-size: 0.88rem;
+}
+
+.script-card__provenance {
+  display: grid;
+  gap: 0.35rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.65rem;
+  background: #ffffff;
+}
+
+.script-card__provenance-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #334155;
+}
+
+.script-card__provenance-item {
+  margin: 0;
+  color: #334155;
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
 }
 
 .script-card__command {
@@ -148,6 +327,77 @@ body {
 
 .script-card__actions button:last-child {
   background: #0f766e;
+}
+
+.script-card__actions button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.script-card__preflight-warning {
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  padding: 0.65rem;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.script-card__toggle {
+  border: 1px solid #0891b2;
+  border-radius: 9px;
+  padding: 0.45rem 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #ecfeff;
+  color: #0f172a;
+}
+
+.script-card__playbook {
+  display: grid;
+  gap: 0.5rem;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 0.75rem;
+  background: #f0f9ff;
+}
+
+.script-card__playbook h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.script-card__playbook-label {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #0f172a;
+}
+
+.script-card__playbook-text {
+  margin: 0;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+
+.script-card__prerequisites {
+  margin: 0;
+  padding-left: 1rem;
+  color: #334155;
+}
+
+.script-card__playbook button {
+  justify-self: start;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.45rem 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #ffffff;
+  background: #0284c7;
 }
 
 .script-card__feedback {

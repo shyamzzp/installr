@@ -11,6 +11,14 @@ export default [
     ignores: ["dist/**", "coverage/**", ".ci-artifacts/**", "artifacts/**"]
   },
   js.configs.recommended,
+  {
+    files: ["**/*.{js,mjs,cjs}"],
+    languageOptions: {
+      globals: {
+        ...globals.node
+      }
+    }
+  },
   ...tseslint.configs.recommended,
   {
     files: ["**/*.{ts,tsx}"],
