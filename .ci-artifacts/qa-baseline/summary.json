@@ -1,0 +1,72 @@
+{
+  "startedAt": "2026-04-08T19:15:19.516Z",
+  "finishedAt": "2026-04-08T19:15:50.298Z",
+  "artifactDir": ".ci-artifacts/qa-baseline",
+  "failFastEnabled": true,
+  "configuredStepCount": 5,
+  "executedCount": 5,
+  "skippedCount": 0,
+  "aborted": false,
+  "statusWord": "PASS",
+  "hasFailure": false,
+  "passedCount": 5,
+  "failedCount": 0,
+  "totalCount": 5,
+  "results": [
+    {
+      "id": "url-state-determinism",
+      "title": "URL-state determinism baseline",
+      "command": "npm run test:url-state:determinism",
+      "ok": true,
+      "exitCode": 0,
+      "logPath": ".ci-artifacts/qa-baseline/url-state-determinism.log",
+      "startedAt": "2026-04-08T19:15:19.517Z",
+      "finishedAt": "2026-04-08T19:15:24.430Z",
+      "durationMs": 4913
+    },
+    {
+      "id": "url-state-diagnostics-summary",
+      "title": "URL-state reload/navigation diagnostics summary assertions",
+      "command": "node scripts/assert-url-state-diagnostics.mjs",
+      "ok": true,
+      "exitCode": 0,
+      "logPath": ".ci-artifacts/qa-baseline/url-state-diagnostics-summary.log",
+      "startedAt": "2026-04-08T19:15:24.430Z",
+      "finishedAt": "2026-04-08T19:15:24.482Z",
+      "durationMs": 52
+    },
+    {
+      "id": "installer-guardrail",
+      "title": "Installer guardrail baseline",
+      "command": "npm run guardrail:installer",
+      "ok": true,
+      "exitCode": 0,
+      "logPath": ".ci-artifacts/qa-baseline/installer-guardrail.log",
+      "startedAt": "2026-04-08T19:15:24.482Z",
+      "finishedAt": "2026-04-08T19:15:32.569Z",
+      "durationMs": 8087
+    },
+    {
+      "id": "catalog-verification-artifact",
+      "title": "Catalog verification artifact baseline",
+      "command": "npm run verify:catalog -- --artifact artifacts/verification/latest.json",
+      "ok": true,
+      "exitCode": 0,
+      "logPath": ".ci-artifacts/qa-baseline/catalog-verification-artifact.log",
+      "startedAt": "2026-04-08T19:15:32.569Z",
+      "finishedAt": "2026-04-08T19:15:32.950Z",
+      "durationMs": 381
+    },
+    {
+      "id": "release-checklist",
+      "title": "Release checklist baseline",
+      "command": "npm run release:checklist",
+      "ok": true,
+      "exitCode": 0,
+      "logPath": ".ci-artifacts/qa-baseline/release-checklist.log",
+      "startedAt": "2026-04-08T19:15:32.950Z",
+      "finishedAt": "2026-04-08T19:15:50.297Z",
+      "durationMs": 17347
+    }
+  ]
+}

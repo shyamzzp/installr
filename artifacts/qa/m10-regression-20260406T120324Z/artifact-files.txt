@@ -1,0 +1,2 @@
+-rw-r--r--@ 1 shyam.suthar  staff  1566 Apr  6 17:33 artifacts/performance/catalog-benchmark.latest.json
+-rw-r--r--@ 1 shyam.suthar  staff  4649 Apr  6 17:33 artifacts/verification/latest.json

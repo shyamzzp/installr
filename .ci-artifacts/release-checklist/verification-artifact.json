@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-04-06T06:18:15.473Z",
+  "referenceNow": "2026-04-06T06:18:15.473Z",
+  "staleThresholdDays": 90,
+  "summary": {
+    "totalEntries": 23,
+    "verifiedEntries": 23,
+    "staleEntries": 0,
+    "failedEntries": 0,
+    "totalFailures": 0,
+    "status": "pass"
+  },
+  "entries": [
+    {
+      "catalogIndex": 22,
+      "id": "ansible-cli",
+      "name": "Ansible",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 16,
+      "id": "aws-cli-v2",
+      "name": "AWS CLI v2",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 17,
+      "id": "azure-cli",
+      "name": "Azure CLI",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 6,
+      "id": "bun-installer",
+      "name": "Bun",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 10,
+      "id": "colima-runtime",
+      "name": "Colima",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 8,
+      "id": "deno-runtime",
+      "name": "Deno",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 9,
+      "id": "docker-engine",
+      "name": "Docker Engine",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 19,
+      "id": "doctl-cli",
+      "name": "DigitalOcean CLI",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 20,
+      "id": "flyctl-cli",
+      "name": "Fly.io CLI",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 18,
+      "id": "gcloud-cli",
+      "name": "Google Cloud CLI",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 1,
+      "id": "github-cli",
+      "name": "GitHub CLI",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 15,
+      "id": "helm-cli",
+      "name": "Helm",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 14,
+      "id": "kubectl-cli",
+      "name": "kubectl",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 0,
+      "id": "paperclip-onboard",
+      "name": "Paperclip",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 7,
+      "id": "pnpm-corepack",
+      "name": "pnpm (Corepack)",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 5,
+      "id": "poetry-python",
+      "name": "Poetry",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 11,
+      "id": "postgresql-db",
+      "name": "PostgreSQL",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 21,
+      "id": "pulumi-cli",
+      "name": "Pulumi CLI",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 3,
+      "id": "python-pipx",
+      "name": "Python via pipx",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 12,
+      "id": "redis-db",
+      "name": "Redis",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 2,
+      "id": "ripgrep-cli",
+      "name": "ripgrep",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 13,
+      "id": "terraform-cli",
+      "name": "Terraform CLI",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    },
+    {
+      "catalogIndex": 4,
+      "id": "uv-python",
+      "name": "uv",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": []
+    }
+  ]
+}

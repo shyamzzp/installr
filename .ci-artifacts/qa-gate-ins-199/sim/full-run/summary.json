@@ -1,0 +1,50 @@
+{
+  "startedAt": "2026-04-08T19:21:00.000Z",
+  "finishedAt": "2026-04-08T19:21:01.100Z",
+  "artifactDir": ".ci-artifacts/qa-gate-ins-199/sim/full-run",
+  "failFastEnabled": false,
+  "configuredStepCount": 3,
+  "executedCount": 3,
+  "skippedCount": 0,
+  "aborted": false,
+  "statusWord": "FAIL",
+  "hasFailure": true,
+  "passedCount": 2,
+  "failedCount": 1,
+  "totalCount": 3,
+  "results": [
+    {
+      "id": "step-a",
+      "title": "Step A",
+      "command": "npm run a",
+      "ok": true,
+      "exitCode": 0,
+      "logPath": ".ci-artifacts/qa-gate-ins-199/sim/full-run/step-a.log",
+      "startedAt": "2026-04-08T19:21:00.100Z",
+      "finishedAt": "2026-04-08T19:21:00.250Z",
+      "durationMs": 150
+    },
+    {
+      "id": "step-b",
+      "title": "Step B",
+      "command": "npm run b",
+      "ok": false,
+      "exitCode": 17,
+      "logPath": ".ci-artifacts/qa-gate-ins-199/sim/full-run/step-b.log",
+      "startedAt": "2026-04-08T19:21:00.300Z",
+      "finishedAt": "2026-04-08T19:21:00.500Z",
+      "durationMs": 200
+    },
+    {
+      "id": "step-c",
+      "title": "Step C",
+      "command": "npm run c",
+      "ok": true,
+      "exitCode": 0,
+      "logPath": ".ci-artifacts/qa-gate-ins-199/sim/full-run/step-c.log",
+      "startedAt": "2026-04-08T19:21:00.600Z",
+      "finishedAt": "2026-04-08T19:21:00.900Z",
+      "durationMs": 300
+    }
+  ]
+}

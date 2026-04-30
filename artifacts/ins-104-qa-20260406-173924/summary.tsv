@@ -1,0 +1,9 @@
+cd /Users/shyam.suthar/Documents/personal-github/installr	0	artifacts/ins-104-qa-20260406-173924/cd_UsersshyamsutharDocumentspersonal-githubinstallr.log
+npm ci	0	artifacts/ins-104-qa-20260406-173924/npm_ci.log
+npm run build	0	artifacts/ins-104-qa-20260406-173924/npm_run_build.log
+npm run test	0	artifacts/ins-104-qa-20260406-173924/npm_run_test.log
+npm run test:url-state	0	artifacts/ins-104-qa-20260406-173924/npm_run_test:url-state.log
+npm run test:release-checklist	0	artifacts/ins-104-qa-20260406-173924/npm_run_test:release-checklist.log
+npm run verify:catalog	0	artifacts/ins-104-qa-20260406-173924/npm_run_verify:catalog.log
+npm run validate:metadata	0	artifacts/ins-104-qa-20260406-173924/npm_run_validate:metadata.log
+npm run release:checklist	0	artifacts/ins-104-qa-20260406-173924/npm_run_release:checklist.log

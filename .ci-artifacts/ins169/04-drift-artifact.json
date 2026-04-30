@@ -1,0 +1,642 @@
+{
+  "schemaVersion": "1.1",
+  "generatedAt": "2026-04-08T13:00:00.000Z",
+  "referenceNow": "2026-04-08T13:00:00.000Z",
+  "staleThresholdDays": 90,
+  "summary": {
+    "totalEntries": 23,
+    "verifiedEntries": 23,
+    "staleEntries": 0,
+    "failedEntries": 0,
+    "totalFailures": 0,
+    "status": "pass"
+  },
+  "metadataParity": {
+    "totalEntries": 23,
+    "catalogIds": [
+      "ansible-cli",
+      "aws-cli-v2",
+      "azure-cli",
+      "bun-installer",
+      "colima-runtime",
+      "deno-runtime",
+      "docker-engine",
+      "doctl-cli",
+      "flyctl-cli",
+      "gcloud-cli",
+      "github-cli",
+      "helm-cli",
+      "kubectl-cli",
+      "paperclip-onboard",
+      "pnpm-corepack",
+      "poetry-python",
+      "postgresql-db",
+      "pulumi-cli",
+      "python-pipx",
+      "redis-db",
+      "ripgrep-cli",
+      "terraform-cli",
+      "uv-python"
+    ],
+    "categoryLabels": [
+      "Cloud & Infra",
+      "Containers",
+      "Databases",
+      "Developer Tools",
+      "JavaScript Runtime",
+      "Python"
+    ],
+    "categoryMembership": [
+      {
+        "category": "Cloud & Infra",
+        "ids": [
+          "ansible-cli",
+          "aws-cli-v2",
+          "azure-cli",
+          "doctl-cli",
+          "flyctl-cli",
+          "gcloud-cli",
+          "helm-cli",
+          "kubectl-cli",
+          "pulumi-cli",
+          "terraform-cli"
+        ]
+      },
+      {
+        "category": "Containers",
+        "ids": [
+          "colima-runtime",
+          "docker-engine"
+        ]
+      },
+      {
+        "category": "Databases",
+        "ids": [
+          "postgresql-db",
+          "redis-db"
+        ]
+      },
+      {
+        "category": "Developer Tools",
+        "ids": [
+          "github-cli",
+          "paperclip-onboard",
+          "ripgrep-cli"
+        ]
+      },
+      {
+        "category": "JavaScript Runtime",
+        "ids": [
+          "bun-installer",
+          "deno-runtime",
+          "pnpm-corepack"
+        ]
+      },
+      {
+        "category": "Python",
+        "ids": [
+          "poetry-python",
+          "python-pipx",
+          "uv-python"
+        ]
+      }
+    ],
+    "governedMetadataFields": [
+      "command",
+      "sourceUrl",
+      "verifyCommand",
+      "rollbackCommand",
+      "maintainer",
+      "lastVerifiedAt",
+      "verifiedPlatforms",
+      "verificationStatus"
+    ]
+  },
+  "entries": [
+    {
+      "catalogIndex": 22,
+      "id": "ansible-cli",
+      "name": "Ansible",
+      "category": "Developer Tooling",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install ansible && echo drift",
+        "sourceUrl": "https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html",
+        "verifyCommand": "ansible --version",
+        "rollbackCommand": "brew uninstall ansible",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 16,
+      "id": "aws-cli-v2",
+      "name": "AWS CLI v2",
+      "category": "Cloud & Infra",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install awscli",
+        "sourceUrl": "https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html",
+        "verifyCommand": "aws --version",
+        "rollbackCommand": "brew uninstall awscli",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 17,
+      "id": "azure-cli",
+      "name": "Azure CLI",
+      "category": "Cloud & Infra",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install azure-cli",
+        "sourceUrl": "https://learn.microsoft.com/cli/azure/install-azure-cli-macos",
+        "verifyCommand": "az version",
+        "rollbackCommand": "brew uninstall azure-cli",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 6,
+      "id": "bun-installer",
+      "name": "Bun",
+      "category": "JavaScript Runtime",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "curl -fsSL https://bun.sh/install | bash",
+        "sourceUrl": "https://bun.sh/docs/installation",
+        "verifyCommand": "bun --version",
+        "rollbackCommand": "rm -rf \"$HOME/.bun\"",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 10,
+      "id": "colima-runtime",
+      "name": "Colima",
+      "category": "Containers",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install colima docker && colima start",
+        "sourceUrl": "https://github.com/abiosoft/colima",
+        "verifyCommand": "colima status",
+        "rollbackCommand": "colima delete && brew uninstall colima docker",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 8,
+      "id": "deno-runtime",
+      "name": "Deno",
+      "category": "JavaScript Runtime",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "curl -fsSL https://deno.land/install.sh | sh",
+        "sourceUrl": "https://docs.deno.com/runtime/getting_started/installation/",
+        "verifyCommand": "deno --version",
+        "rollbackCommand": "rm -rf \"$HOME/.deno\"",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 9,
+      "id": "docker-engine",
+      "name": "Docker Engine",
+      "category": "Containers",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "curl -fsSL https://get.docker.com | sh",
+        "sourceUrl": "https://docs.docker.com/engine/install/",
+        "verifyCommand": "docker --version",
+        "rollbackCommand": "sudo apt-get remove --purge -y docker-ce docker-ce-cli containerd.io",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "Linux"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 19,
+      "id": "doctl-cli",
+      "name": "DigitalOcean CLI",
+      "category": "Cloud & Infra",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install doctl",
+        "sourceUrl": "https://docs.digitalocean.com/reference/doctl/how-to/install/",
+        "verifyCommand": "doctl version",
+        "rollbackCommand": "brew uninstall doctl",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 20,
+      "id": "flyctl-cli",
+      "name": "Fly.io CLI",
+      "category": "Cloud & Infra",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install flyctl",
+        "sourceUrl": "https://fly.io/docs/hands-on/install-flyctl/",
+        "verifyCommand": "flyctl version",
+        "rollbackCommand": "brew uninstall flyctl",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 18,
+      "id": "gcloud-cli",
+      "name": "Google Cloud CLI",
+      "category": "Cloud & Infra",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install --cask google-cloud-sdk",
+        "sourceUrl": "https://cloud.google.com/sdk/docs/install",
+        "verifyCommand": "gcloud --version",
+        "rollbackCommand": "brew uninstall --cask google-cloud-sdk",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 1,
+      "id": "github-cli",
+      "name": "GitHub CLI",
+      "category": "Developer Tools",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install gh",
+        "sourceUrl": "https://cli.github.com/",
+        "verifyCommand": "gh --version",
+        "rollbackCommand": "brew uninstall gh",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 15,
+      "id": "helm-cli",
+      "name": "Helm",
+      "category": "Cloud & Infra",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install helm",
+        "sourceUrl": "https://helm.sh/docs/intro/install/",
+        "verifyCommand": "helm version",
+        "rollbackCommand": "brew uninstall helm",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 14,
+      "id": "kubectl-cli",
+      "name": "kubectl",
+      "category": "Cloud & Infra",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install kubectl",
+        "sourceUrl": "https://kubernetes.io/docs/tasks/tools/",
+        "verifyCommand": "kubectl version --client",
+        "rollbackCommand": "brew uninstall kubectl",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 0,
+      "id": "paperclip-onboard",
+      "name": "Paperclip",
+      "category": "Developer Tools",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "npx paperclipai onboard --yes",
+        "sourceUrl": "https://www.npmjs.com/package/paperclipai",
+        "verifyCommand": "paperclipai --version",
+        "rollbackCommand": "npm uninstall -g paperclipai",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 7,
+      "id": "pnpm-corepack",
+      "name": "pnpm (Corepack)",
+      "category": "JavaScript Runtime",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "corepack enable && corepack prepare pnpm@latest --activate",
+        "sourceUrl": "https://pnpm.io/installation",
+        "verifyCommand": "pnpm --version",
+        "rollbackCommand": "corepack disable pnpm",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 5,
+      "id": "poetry-python",
+      "name": "Poetry",
+      "category": "Python",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "curl -sSL https://install.python-poetry.org | python3 -",
+        "sourceUrl": "https://python-poetry.org/docs/#installation",
+        "verifyCommand": "poetry --version",
+        "rollbackCommand": "curl -sSL https://install.python-poetry.org | python3 - --uninstall",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 11,
+      "id": "postgresql-db",
+      "name": "PostgreSQL",
+      "category": "Databases",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install postgresql@16 && brew services start postgresql@16",
+        "sourceUrl": "https://www.postgresql.org/download/",
+        "verifyCommand": "psql --version",
+        "rollbackCommand": "brew services stop postgresql@16 && brew uninstall postgresql@16",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 21,
+      "id": "pulumi-cli",
+      "name": "Pulumi CLI",
+      "category": "Cloud & Infra",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install pulumi/tap/pulumi",
+        "sourceUrl": "https://www.pulumi.com/docs/install/",
+        "verifyCommand": "pulumi version",
+        "rollbackCommand": "brew uninstall pulumi",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 3,
+      "id": "python-pipx",
+      "name": "Python via pipx",
+      "category": "Python",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "python3 -m pip install --user pipx && pipx ensurepath",
+        "sourceUrl": "https://pipx.pypa.io/stable/installation/",
+        "verifyCommand": "pipx --version",
+        "rollbackCommand": "python3 -m pip uninstall -y pipx",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 12,
+      "id": "redis-db",
+      "name": "Redis",
+      "category": "Databases",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install redis && brew services start redis",
+        "sourceUrl": "https://redis.io/docs/latest/operate/oss_and_stack/install/install-redis/",
+        "verifyCommand": "redis-server --version",
+        "rollbackCommand": "brew services stop redis && brew uninstall redis",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 2,
+      "id": "ripgrep-cli",
+      "name": "ripgrep",
+      "category": "Developer Tools",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install ripgrep",
+        "sourceUrl": "https://github.com/BurntSushi/ripgrep",
+        "verifyCommand": "rg --version",
+        "rollbackCommand": "brew uninstall ripgrep",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 13,
+      "id": "terraform-cli",
+      "name": "Terraform CLI",
+      "category": "Cloud & Infra",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "brew install terraform",
+        "sourceUrl": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli",
+        "verifyCommand": "terraform version",
+        "rollbackCommand": "brew uninstall terraform",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "catalogIndex": 4,
+      "id": "uv-python",
+      "name": "uv",
+      "category": "Python",
+      "status": "verified",
+      "reason": "All catalog checks passed.",
+      "failures": [],
+      "governedMetadata": {
+        "command": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+        "sourceUrl": "https://docs.astral.sh/uv/getting-started/installation/",
+        "verifyCommand": "uv --version",
+        "rollbackCommand": "rm -rf \"$HOME/.local/bin/uv\" \"$HOME/.local/share/uv\"",
+        "maintainer": "Installr Catalog Team",
+        "lastVerifiedAt": "2026-04-05T00:00:00.000Z",
+        "verifiedPlatforms": [
+          "macOS",
+          "Linux",
+          "Windows"
+        ],
+        "verificationStatus": "verified"
+      }
+    }
+  ]
+}
