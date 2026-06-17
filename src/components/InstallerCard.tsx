@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { InstallerScript } from "../types";
+import { getTrustStateViewModel } from "../lib/trustState";
 
 type InstallerCardProps = {
   script: InstallerScript;
@@ -8,24 +9,48 @@ type InstallerCardProps = {
 
 export function InstallerCard({ script, copyToClipboard }: InstallerCardProps) {
   const [feedback, setFeedback] = useState<string>("");
+  const [isPlaybookExpanded, setIsPlaybookExpanded] = useState(false);
+  const trustState = getTrustStateViewModel(script);
   const writeClipboard = copyToClipboard ?? ((command: string) => navigator.clipboard.writeText(command));
+  const playbookPanelId = `${script.id}-playbook`;
 
-  async function copyCommand() {
+  async function copyCommand(
+    command: string,
+    successMessage: string
+  ) {
     try {
-      await writeClipboard(script.command);
-      setFeedback("Command copied.");
+      await writeClipboard(command);
+      setFeedback(successMessage);
       return true;
     } catch {
-      setFeedback("Clipboard unavailable. Copy manually.");
+      setFeedback("Clipboard unavailable. Copy the command manually.");
       return false;
     }
   }
 
+  async function copyInstallCommand() {
+    await copyCommand(script.command, "Install command copied to clipboard.");
+  }
+
   async function runAffordance() {
-    const copied = await copyCommand();
+    const copied = await copyCommand(script.command, "Install command copied to clipboard.");
     if (copied) {
-      setFeedback("Command copied. Paste in terminal to run.");
+      setFeedback("Install command copied. Paste it in your terminal and press Enter.");
     }
+  }
+
+  async function copyVerifyCommand() {
+    await copyCommand(
+      script.verifyCommand,
+      "Verify command copied. Paste it in your terminal and press Enter."
+    );
+  }
+
+  async function copyRollbackCommand() {
+    await copyCommand(
+      script.rollbackCommand,
+      "Rollback command copied. Paste it in your terminal and press Enter."
+    );
   }
 
   return (
@@ -36,6 +61,16 @@ export function InstallerCard({ script, copyToClipboard }: InstallerCardProps) {
       </header>
 
       <p className="script-card__description">{script.description}</p>
+
+      <section className="script-card__trust-state" aria-label="Verification trust state">
+        <p className="script-card__trust-state-label">Trust state</p>
+        <p
+          className={`script-card__trust-state-badge script-card__trust-state-badge--${trustState.badgeTone}`}
+        >
+          {trustState.badgeLabel}
+        </p>
+        <p className="script-card__trust-state-freshness">{trustState.freshnessLabel}</p>
+      </section>
 
       <pre className="script-card__command">
         <code>{script.command}</code>
@@ -53,15 +88,64 @@ export function InstallerCard({ script, copyToClipboard }: InstallerCardProps) {
       </dl>
 
       <div className="script-card__actions">
-        <button type="button" onClick={copyCommand}>
-          Copy
+        <button type="button" onClick={copyInstallCommand}>
+          Copy command
         </button>
         <button type="button" onClick={runAffordance}>
-          Run
+          Copy & run
         </button>
       </div>
 
-      {feedback ? <p className="script-card__feedback">{feedback}</p> : null}
+      <button
+        type="button"
+        className="script-card__toggle"
+        aria-expanded={isPlaybookExpanded}
+        aria-controls={playbookPanelId}
+        onClick={() => setIsPlaybookExpanded((isOpen) => !isOpen)}
+      >
+        {isPlaybookExpanded ? "Hide install playbook" : "Show install playbook"}
+      </button>
+
+      {isPlaybookExpanded ? (
+        <section id={playbookPanelId} className="script-card__playbook">
+          <h3>Install playbook</h3>
+          <p className="script-card__playbook-label">Source provenance</p>
+          <p className="script-card__playbook-text">
+            <a href={script.sourceUrl} target="_blank" rel="noreferrer">
+              {script.sourceUrl}
+            </a>
+          </p>
+
+          <p className="script-card__playbook-label">Prerequisites</p>
+          <ul className="script-card__prerequisites">
+            {script.prerequisites.map((prerequisite, prerequisiteIndex) => (
+              <li key={`${script.id}-prerequisite-${prerequisiteIndex}`}>{prerequisite}</li>
+            ))}
+          </ul>
+
+          <p className="script-card__playbook-label">Verify install</p>
+          <pre className="script-card__command">
+            <code>{script.verifyCommand}</code>
+          </pre>
+          <button type="button" onClick={copyVerifyCommand}>
+            Copy verify command
+          </button>
+
+          <p className="script-card__playbook-label">Rollback guidance</p>
+          <pre className="script-card__command">
+            <code>{script.rollbackCommand}</code>
+          </pre>
+          <button type="button" onClick={copyRollbackCommand}>
+            Copy rollback command
+          </button>
+        </section>
+      ) : null}
+
+      {feedback ? (
+        <p className="script-card__feedback" role="status">
+          {feedback}
+        </p>
+      ) : null}
     </article>
   );
 }

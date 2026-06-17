@@ -8,7 +8,15 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:url-state": "vitest run src/pages/DashboardPage.test.tsx",
+    "test:url-state:stress": "node scripts/url-state-stress.mjs",
+    "test:url-state:determinism": "node scripts/url-state-stress.mjs --include-base",
+    "test:release-checklist": "vitest run scripts/release-checklist.test.mjs",
+    "test:watch": "vitest",
+    "verify:catalog": "tsx scripts/verify-catalog.ts",
+    "benchmark:catalog": "tsx scripts/benchmark-catalog-performance.ts",
+    "validate:metadata": "vitest run src/lib/validateInstallerScriptMetadata.test.ts",
+    "release:checklist": "node scripts/release-checklist.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -23,6 +31,7 @@
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
     "jsdom": "^26.1.0",
+    "tsx": "^4.20.6",
     "typescript": "^5.9.3",
     "vite": "^5.4.20",
     "vitest": "^2.1.9"
